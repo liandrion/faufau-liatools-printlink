@@ -2,13 +2,14 @@ Description: Shows your Molecular Printer queue on your HUD. Shows the time to c
 
 Type: HUD Element
 
-Installation: Extract to \Documents\Firefall\Addons\PrinkLink -- Activate in-game under Options > Interface > PrinkLink
+Installation: Extract to \Documents\Firefall\Addons\PrintLink OR use Melder.
+Activate in-game under Options > Interface > PrintLink
 
 Commands:
 - /printlink - enables and disables the HUD element
 - /printreload - force reloads the HUD element if it freezes (/rui will also work)
 
-Current version: 1.04 
-Current archive: PrintLink1.04.zip
+Current version: 1.05
+Current archive: PrintLink1.05.zip
 
 Tags: crafting, molecular printer, printer, printing, timer
