@@ -2,7 +2,7 @@ Description: Shows your Molecular Printer queue on your HUD. Shows the time to c
 
 Type: HUD Element
 
-Installation: Extract to \Documents\Firefall\Addons\PrintLink OR use Melder.
+Installation: Extract to \Documents\Firefall\Addons\PrintLink OR use Meldii.
 
 Activate in-game under Options > Interface > PrintLink
 
