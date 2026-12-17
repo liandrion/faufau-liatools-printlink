@@ -9,7 +9,8 @@ require "lib/lib_TextFormat"
 local MainHUDFrame = Component.GetFrame("CraftingDebugMainHUD")
 
 local ioEnabled = true
-local ioAlign = "RIGHT"
+local ioAlign = "LEFT"
+local ioVAlign = "TOP"
 local ioFont = "Narrow_15B"
 local CraftingText = Component.GetWidget("craftingText")
 local DebugKey
@@ -102,15 +103,15 @@ local function CancelCountdown()
 	end
 end
 
-local TitleText = Component.GetWidget("printLinkTitle")
+local HALIGN_VALUES = {LEFT = "left", CENTER = "center", RIGHT = "right"}
+local VALIGN_VALUES = {TOP = "top", CENTER = "center", BOTTOM = "bottom"}
 
 local function ApplyAlignment()
-	local halign = ioAlign == "LEFT" and "left" or "right"
-	if TitleText then
-		TitleText:SetAlignment("halign", halign)
-	end
+	local halign = HALIGN_VALUES[ioAlign] or "left"
+	local valign = VALIGN_VALUES[ioVAlign] or "top"
 	if CraftingText then
 		CraftingText:SetAlignment("halign", halign)
+		CraftingText:SetAlignment("valign", valign)
 	end
 end
 
@@ -348,7 +349,12 @@ function OnComponentLoad()
 	InterfaceOptions.AddCheckBox({id="ENABLED", label="Enable PrintLink", default=true})
 	InterfaceOptions.AddChoiceMenu({id="ALIGN", label="Horizontal alignment", button="listmenu", default="LEFT"})
 	InterfaceOptions.AddChoiceEntry({menuId="ALIGN", val="LEFT", label="Left"})
+	InterfaceOptions.AddChoiceEntry({menuId="ALIGN", val="CENTER", label="Center"})
 	InterfaceOptions.AddChoiceEntry({menuId="ALIGN", val="RIGHT", label="Right"})
+	InterfaceOptions.AddChoiceMenu({id="VALIGN", label="Vertical alignment", button="listmenu", default="TOP"})
+	InterfaceOptions.AddChoiceEntry({menuId="VALIGN", val="TOP", label="Top"})
+	InterfaceOptions.AddChoiceEntry({menuId="VALIGN", val="CENTER", label="Center"})
+	InterfaceOptions.AddChoiceEntry({menuId="VALIGN", val="BOTTOM", label="Bottom"})
 	InterfaceOptions.AddChoiceMenu({id="FONT_CHOICE", label="Font size", button="listmenu", default="Narrow15B"})
 	InterfaceOptions.AddChoiceEntry({menuId="FONT_CHOICE", val="Narrow15B", label="15pt Bold"})
 	InterfaceOptions.AddChoiceEntry({menuId="FONT_CHOICE", val="Narrow20B", label="20pt Bold"})
@@ -360,7 +366,10 @@ function OnComponentLoad()
 			ApplyAlignment()
 			ApplyFontChoice()
 		elseif id == "ALIGN" then
-			ioAlign = tostring(val) == "LEFT" and "LEFT" or "RIGHT"
+			ioAlign = HALIGN_VALUES[tostring(val)] and tostring(val) or "LEFT"
+			ApplyAlignment()
+		elseif id == "VALIGN" then
+			ioVAlign = VALIGN_VALUES[tostring(val)] and tostring(val) or "TOP"
 			ApplyAlignment()
 		elseif id == "FONT_CHOICE" then
 			ioFont = tostring(val)
@@ -381,7 +390,6 @@ function OnComponentLoad()
 			InterfaceOptions.DisableFrameMobility(MainHUDFrame, not ioEnabled)
 		end
 	end, "PrintLink")
-	TitleText = Component.GetWidget("printLinkTitle")
 	CraftingText = Component.GetWidget("craftingText")
 	ApplyAlignment()
 	ApplyFontChoice()
